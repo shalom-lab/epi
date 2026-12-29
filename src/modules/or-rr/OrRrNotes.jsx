@@ -1,36 +1,31 @@
+import { useEffect, useRef } from 'react'
 import { Icon } from '../../components/Icon.jsx'
 import { calc, display } from './math.js'
 
-export function OrRrNotes({ state, open, onToggle }) {
+export function OrRrNotes({ state, drawer, onClose }) {
   const values = display(calc(state.or, state.p))
   const or = state.or.toFixed(2)
 
-  if (!open) {
-    return (
-      <aside id="or-rr-notes" className="notes-rail no-print">
-        <button className="notes-rail-btn" aria-label="展开说明" aria-expanded="false" title="展开说明" onClick={onToggle}>
-          <Icon name="left" className="h-4 w-4" />
-          <Icon name="book" className="h-4 w-4 text-teal" />
-          <span>说明</span>
-        </button>
-      </aside>
-    )
-  }
+  const dialog = useRef(null)
+  useEffect(() => {
+    if (drawer) dialog.current.showModal()
+  }, [drawer])
+  const Container = drawer ? 'dialog' : 'aside'
 
   return (
-    <aside id="or-rr-notes" className="notes-panel panel">
+    <Container ref={dialog} id="or-rr-notes" className="notes-panel panel" aria-label="读图与公式"
+      onCancel={onClose} onClick={event => {
+        if (drawer && event.target === dialog.current) onClose()
+      }}>
       <div className="notes-panel-head">
-        <div>
-          <h2 className="text-sm font-[720] tracking-[-0.015em]">说明</h2>
-          <p className="text-[11px] text-muted">读图与公式</p>
-        </div>
-        <button className="notes-close" aria-label="收起说明" aria-expanded="true" title="收起说明" onClick={onToggle}>
-          <Icon name="right" className="h-4 w-4" />
-        </button>
+        <h2>读图与公式</h2>
+        {drawer && <button className="notes-close" aria-label="收起说明" onClick={onClose}>
+          <Icon name="close" />
+        </button>}
       </div>
       <div className="or-notes-body">
         <p className="notes-lead">
-          固定同一个 OR，看对照组风险 p₀ 变化时，暴露组风险 p₁、相对风险 RR 和风险差 RD 如何跟着变。
+          固定 OR 时，对照组风险越低，RR 越接近 OR。随对照组风险升高，RR 趋近于 1。
         </p>
 
         <div className="notes-pair">
@@ -43,7 +38,7 @@ export function OrRrNotes({ state, open, onToggle }) {
             <p>病例组与对照组。比较暴露比值，直接得到 OR。</p>
           </section>
         </div>
-        <p className="notes-aside">两种研究里的“对照组”不是同一群人。病例对照一般不能直接估计发病风险。</p>
+        <p className="notes-aside">本页的对照组指未暴露组。病例对照研究通常不能直接估计发病风险。</p>
 
         <section className="notes-formula" id="or-rr-formula">
           <h3>公式</h3>
@@ -60,8 +55,8 @@ export function OrRrNotes({ state, open, onToggle }) {
           </p>
         </section>
 
-        <p className="notes-foot">点击图中选点，悬停查看另一处读数。四格表按暴露分组，格内是组内概率。</p>
+        <p className="notes-foot">四格表每行概率之和为 1。没有样本量，无法据此计算病例数或置信区间。</p>
       </div>
-    </aside>
+    </Container>
   )
 }

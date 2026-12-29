@@ -20,7 +20,7 @@ export function OrRrResults({ state, hoverP }) {
 
   return (
     <Panel className="or-results relative p-5 [grid-area:results]">
-      <PanelHead title="数值对比" extra={<span className="panel-kicker">同一 OR</span>} />
+      <PanelHead title="数值对比" extra={<span className="panel-kicker">{preview ? "悬停对比" : "当前选点"}</span>} />
       <div className="metric-grid" aria-label="选中与悬停位置的风险对比">
         {ROWS.map(([key, label, hint]) => (
           <div className="metric-tile" key={key}>
@@ -29,13 +29,13 @@ export function OrRrResults({ state, hoverP }) {
               {hint ? `（${hint}）` : ''}
             </span>
             <strong>{selected[key]}</strong>
-            <small className={preview ? 'is-hover' : ''}>{preview ? `悬停 ${preview[key]}` : '悬停 —'}</small>
+            <small className={preview ? 'is-hover' : ''}>{preview ? `悬停 ${preview[key]}` : ''}</small>
           </div>
         ))}
       </div>
       <div className="mt-3 flex items-center justify-between gap-2">
         <h2 className="text-sm font-[700] tracking-[-0.015em]">2 × 2 四格表</h2>
-        <span className="text-xs text-muted">按暴露分组 · 组内概率</span>
+        <span className="text-xs text-muted">组内概率</span>
       </div>
       <table className="table-card mt-1" aria-label="选中点的组内事件概率">
         <thead>

@@ -5,7 +5,7 @@ import { SliderField } from './SliderField.jsx'
 export function OrRrParams({ state, onOr, onP, onPreset }) {
   return (
     <Panel className="or-params p-5 [grid-area:params]">
-      <PanelHead title="参数设置" extra={<span className="panel-kicker">输入</span>} />
+      <PanelHead title="参数设置" />
       <div className="max-[799px]:grid max-[799px]:grid-cols-2 max-[799px]:gap-x-[22px] max-[620px]:block">
         <div>
           <SliderField

@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
+import { createContext, useEffect, useState } from 'react'
 import { usePersistedFlag } from '../lib/persist.js'
 import { Sidebar } from './Sidebar.jsx'
 import { Topbar } from './Topbar.jsx'
+
+export const NavigationContext = createContext(null)
 
 export function AppShell({ modules, activeId, onSelect, children }) {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -38,13 +40,16 @@ export function AppShell({ modules, activeId, onSelect, children }) {
       <Sidebar
         modules={modules}
         activeId={activeId}
-        onSelect={onSelect}
+        onSelect={(id) => { setMenuOpen(false); onSelect(id) }}
         collapsed={sidebarCollapsed && desktopNav}
-        onToggle={() => setSidebarCollapsed((open) => !open)}
         onClose={() => setMenuOpen(false)}
       />
       <main className="app-main px-[clamp(18px,2.2vw,36px)] max-[1020px]:px-[18px] max-[720px]:px-3">
-        <div className="app-stage mx-auto w-full max-w-[1480px]">{children}</div>
+        <div className="app-stage mx-auto w-full max-w-[1760px]">
+          <NavigationContext.Provider value={{ desktopNav, sidebarCollapsed, setSidebarCollapsed }}>
+            {children}
+          </NavigationContext.Provider>
+        </div>
       </main>
     </div>
   )

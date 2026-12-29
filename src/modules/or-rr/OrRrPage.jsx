@@ -1,8 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { usePersistedFlag } from '../../lib/persist.js'
+import { ShareButton } from '../../components/ShareButton.jsx'
 import { Button } from '../../components/Button.jsx'
 import { exportFigure } from './exportFigure.js'
-import { calc, display, initialState } from './math.js'
+import { NavigationContext } from '../../layout/AppShell.jsx'
+import { PanelToggle } from '../../components/PanelToggle.jsx'
+import { initialState } from './math.js'
 import { OrRrCharts } from './OrRrCharts.jsx'
 import { OrRrNotes } from './OrRrNotes.jsx'
 import { OrRrParams } from './OrRrParams.jsx'
@@ -10,9 +13,23 @@ import { OrRrResults } from './OrRrResults.jsx'
 
 export function OrRrPage({ state, setState }) {
   const [hoverP, setHoverP] = useState(null)
-  const [notesOpen, setNotesOpen] = usePersistedFlag('epilab.notesOpen', window.innerWidth >= 1280)
-  const current = state ?? initialState()
-  const readout = display(calc(current.or, current.p))
+  const { desktopNav, sidebarCollapsed, setSidebarCollapsed } = useContext(NavigationContext)
+  const [wide, setWide] = useState(() => window.innerWidth >= 1240)
+  const [pinned, setPinned] = usePersistedFlag('epilab.notesOpen', true)
+  const [drawer, setDrawer] = useState(false)
+  const notesOpen = wide ? pinned : drawer
+  const setNotesOpen = wide ? setPinned : setDrawer
+  const pageState = state ?? initialState()
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 1240px)')
+    const sync = () => {
+      setWide(media.matches)
+      setDrawer(false)
+    }
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
 
   const update = (patch) => {
     setHoverP(null)
@@ -29,45 +46,24 @@ export function OrRrPage({ state, setState }) {
     })
   }
 
-  const pageState = useMemo(() => current, [current])
-
   return (
     <article className="or-page">
       <header className="or-head">
-        <div>
-          <div className="or-kicker">
-            <b>模块 01</b>
-            <i />
-            <span>效应量</span>
-          </div>
+        <div className="or-heading">
+          {desktopNav && (
+            <PanelToggle side="left" open={!sidebarCollapsed} onClick={() => setSidebarCollapsed(!sidebarCollapsed)} />
+          )}
           <h1>OR 与对照组风险</h1>
-          <p>同一个比值比（OR），在不同对照组风险下对应多大的相对风险和风险差？</p>
         </div>
         <div className="or-head-actions no-print">
-          <div className="readout" aria-label="当前选中读数">
-            <span>
-              <b>OR</b>
-              <strong>{pageState.or.toFixed(2)}</strong>
-            </span>
-            <span>
-              <b>p₀</b>
-              <strong>{readout.p}</strong>
-            </span>
-            <span>
-              <b>RR</b>
-              <strong>{readout.rr}</strong>
-            </span>
-            <span>
-              <b>RD</b>
-              <strong>{readout.rd}</strong>
-            </span>
-          </div>
+          <ShareButton />
           <Button icon="reset" onClick={() => update(initialState())}>
             重置
           </Button>
           <Button icon="save" primary onClick={() => exportFigure(pageState)}>
             导出图表
           </Button>
+          <PanelToggle side="right" open={notesOpen} onClick={() => setNotesOpen(!notesOpen)} />
         </div>
       </header>
       <div className={`or-workspace ${notesOpen ? 'notes-open' : 'notes-collapsed'}`}>
@@ -87,7 +83,7 @@ export function OrRrPage({ state, setState }) {
           />
           <OrRrResults state={pageState} hoverP={hoverP} />
         </div>
-        <OrRrNotes state={pageState} open={notesOpen} onToggle={() => setNotesOpen((value) => !value)} />
+        {notesOpen && <OrRrNotes state={pageState} drawer={!wide} onClose={() => setNotesOpen(false)} />}
       </div>
     </article>
   )

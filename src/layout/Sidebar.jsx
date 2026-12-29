@@ -21,7 +21,7 @@ function SideArt() {
   )
 }
 
-export function Sidebar({ modules, activeId, onSelect, collapsed, onToggle, onClose }) {
+export function Sidebar({ modules, activeId, onSelect, collapsed, onClose }) {
   return (
     <aside
       id="sidebar"
@@ -54,7 +54,7 @@ export function Sidebar({ modules, activeId, onSelect, collapsed, onToggle, onCl
               key={mod.id}
               href={`#${mod.id}`}
               title={mod.title}
-              className={`nav-item flex items-center rounded-[12px] font-medium ${
+              className={`nav-item flex items-center rounded-lg font-medium ${
                 collapsed
                   ? 'h-10 w-10 justify-center'
                   : 'min-h-[46px] gap-[11px] px-[13px] py-[11px] max-[1170px]:gap-2 max-[1170px]:px-2.5'
@@ -74,20 +74,6 @@ export function Sidebar({ modules, activeId, onSelect, collapsed, onToggle, onCl
       </nav>
       <div className={`mt-auto ${collapsed ? 'flex justify-center pt-6' : 'px-2 pt-8'}`}>
         {collapsed ? null : <SideArt />}
-        <button
-          className={`sidebar-toggle hidden items-center rounded-[11px] min-[1021px]:flex ${
-            collapsed
-              ? 'h-10 w-10 justify-center border'
-              : 'mb-3 h-9 w-full gap-2 border px-2.5 text-[13px] font-medium'
-          }`}
-          aria-label={collapsed ? '展开导航' : '收起导航'}
-          aria-expanded={!collapsed}
-          title={collapsed ? '展开导航' : '收起导航'}
-          onClick={onToggle}
-        >
-          <Icon name={collapsed ? 'right' : 'left'} />
-          {collapsed ? null : <span>收起导航</span>}
-        </button>
         {collapsed ? null : (
           <div className="side-foot flex items-center justify-between text-[11px] font-semibold tracking-[0.12em]">
             <span>EPILAB</span>
