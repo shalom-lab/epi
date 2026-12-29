@@ -2,103 +2,96 @@
 
 <div align="center">
 
-<img src="logo.svg" alt="EpiLab logo" width="128" />
+<img src="logo.svg" alt="EpiLab 四格表标志" width="112" />
 
-**流行病学交互实验室 · 把比值比、相对风险和风险差放进同一张图里看**
+**流行病学交互实验室 · 拖动对照组风险，看懂 OR、RR 和风险差**
 
+[在线实验](https://shalom-lab.github.io/epi/#or-rr) · [离线文件](EpiLab.html) · [部署记录](https://github.com/shalom-lab/epi/actions/workflows/pages.yml)
+
+[![Pages](https://github.com/shalom-lab/epi/actions/workflows/pages.yml/badge.svg)](https://github.com/shalom-lab/epi/actions/workflows/pages.yml)
+[![单文件离线版](https://img.shields.io/badge/offline-single%20HTML-0a7d6e)](EpiLab.html)
 [![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)](https://vite.dev/)
-[![Pages](https://github.com/shalom-lab/epi/actions/workflows/pages.yml/badge.svg)](https://github.com/shalom-lab/epi/actions/workflows/pages.yml)
-[![Offline](https://img.shields.io/badge/offline-single%20HTML-0a7d6e)](EpiLab.html)
 
 </div>
 
-EpiLab 是一个面向教学与自学的流行病学交互实验室。当前模块 **OR 与 RR** 固定同一个比值比，拖动对照组风险，即时看到暴露组风险、相对风险和风险差如何一起变化。
+**比值比（OR）是 2，暴露组的风险就是对照组的 2 倍吗？** 如果对照组风险是 1%，相对风险（RR）约为 1.98。把对照组风险调到 50%，同一个 OR 对应的 RR 就只有约 1.33。
 
-开发时是模块化的 React 应用；发布时打成一份可离线打开的 `EpiLab.html`。
+EpiLab 面向流行病学课堂和自学。当前的「OR 与 RR」模块把两张联动图、实时读数和 2 × 2 四格表放在一起，方便你边调参数边比较。
 
-## ✨ 功能特性
+[![EpiLab 实验界面，左侧为暴露组风险与相对风险曲线，右侧为参数、四格表和公式](public/preview.png)](https://shalom-lab.github.io/epi/#or-rr)
 
-### 📈 OR 与 RR
-- **双图联动**：暴露组风险与相对风险共用横坐标，点选、悬停同步
-- **实时读数**：OR、p₀、p₁、RR、RD 与按暴露分组的 2 × 2 四格表
-- **术语分开写**：队列研究用暴露组 / 对照组，病例对照研究用病例组 / 对照组
+## 🧪 固定 OR，只改变对照组风险
 
-### 🖥️ 实验室界面
-- **一屏仪表盘**：宽屏下锁定视口，图表、参数、结果和说明同屏出现
-- **可折叠侧栏**：左侧模块导航、右侧说明都可以收起
-- **图表导出**：把当前双图、选中值和四格表保存为 SVG
+1. [打开实验](https://shalom-lab.github.io/epi/#or-rr)，在「参数设置」里点选 **2**。
+2. 在「对照组风险 p₀」输入框依次填入 `0.01`、`0.20`、`0.50` 和 `0.80`，按回车确认。
+3. 看图 A 中暴露组风险 p₁ 与虚线的距离，再看图 B 中 RR 与水平虚线 OR 的距离。
 
-## 🚀 快速开始
+| 对照组风险 p₀ | 暴露组风险 p₁ | 相对风险 RR | 风险差 RD（百分点） |
+| ---: | ---: | ---: | ---: |
+| 1% | 1.98% | 1.980 | +0.98 |
+| 20% | 33.33% | 1.667 | +13.33 |
+| 50% | 66.67% | 1.333 | +16.67 |
+| 80% | 88.89% | 1.111 | +8.89 |
 
-离线使用：直接用浏览器打开仓库里的 `EpiLab.html`，无需联网。
+这四次读数里，**RR 一直向 1 靠近，RD 却先增大、再减小**。RR 回答「风险是几倍」，RD 回答「风险相差多少个百分点」。
 
-本地开发：
+点「重置」可回到截图中的默认值。此时 OR = 6.03，p₀ = 0.123，p₁ = 0.4582，RR = 3.725，RD = +33.52 个百分点。
+
+## 📊 课堂演示与离线使用
+
+| 想做什么 | 操作 |
+| --- | --- |
+| 比较两个位置 | 点击任一图固定选点，再将鼠标移到另一处。两张图会同步显示预览，移开后恢复选点读数。 |
+| 突出一条曲线 | 点击图例切换曲线或参考线。收起左侧导航和右侧「说明」可给图表更多空间。 |
+| 保存到课件 | 点击「导出图表」，将双图、选中值和四格表一起保存为 SVG 矢量图。 |
+| 分享给同学 | 点击「分享」复制在线实验链接。链接打开默认参数，保留当前结果可用「导出图表」。 |
+| 无网授课 | 打开 [EpiLab.html](EpiLab.html)，在 GitHub 文件页点击 **Download raw file**，用浏览器打开下载的 HTML 即可，无需安装依赖。 |
+
+## 📐 公式与读图边界
+
+本页按暴露状态分组，p₀ 是未暴露组（对照组）的事件风险，p₁ 是暴露组的事件风险。
+
+| 读数 | 计算方式 | 图中位置 |
+| --- | --- | --- |
+| 暴露组风险 p₁ | `OR × p₀ / (1 − p₀ + OR × p₀)` | 图 A 的绿色实线 |
+| 相对风险 RR | `p₁ / p₀` | 图 B 的蓝色实线，水平虚线表示设定的 OR |
+| 风险差 RD | `p₁ − p₀` | 图 A 实线与参考线的纵坐标之差，乘以 100 后用百分点表示 |
+
+- **四格表**每行给出一组内事件发生和未发生的概率，两者之和为 1。缺少各组样本量，无法据此计算病例数或置信区间。
+- **研究设计**影响读数的解释。队列研究可比较暴露组与未暴露组的发病风险。病例对照研究按病例与对照分组，通常无法直接估计发病风险。用 OR 换算 RR 还需要相应人群的 p₀。
+- **端点**按连续极限显示。p₀ = 0 时，RR 的分母为 0，页面显示「未定义」。p₀ 为 0 或 1 时，无法从该四格表反推 OR。
+
+## 🛠️ 本地开发与发布
+
+使用 Node.js 22.12 或更高的 22.x 版本和 npm。项目采用 React 19、Vite 8 和 Tailwind CSS 4。
 
 ```bash
-npm install
+git clone https://github.com/shalom-lab/epi.git
+cd epi
+npm ci
 npm run dev
 ```
 
-浏览器访问开发服务器提示的地址，默认进入 `#or-rr`。
+打开终端中显示的本地地址，默认进入 `#or-rr`。运行 `npm run build` 构建，运行 `npm run preview` 预览构建结果。
 
-## 📦 构建单文件
+| 文件 | 用途 |
+| --- | --- |
+| [src/modules/or-rr/](src/modules/or-rr/) | 计算、联动图表、参数、四格表与 SVG 导出 |
+| [src/modules/registry.js](src/modules/registry.js) | 注册模块的路由标识、标题、图标、页面和初始状态 |
+| [logo.svg](logo.svg) | 页面、标签页和 README 共用的四格标志，支持深浅配色 |
+| [vite.config.js](vite.config.js) | 通过 `vite-plugin-singlefile` 内联脚本、样式和图标，生成离线文件 |
 
-```bash
-npm run build
-```
+构建会将同一份 HTML 写入 `dist/index.html`、`dist/404.html` 和仓库根目录的 `EpiLab.html`。修改应用后请重新构建，将更新后的离线文件随源码一起提交。
 
-构建会生成：
-
-- `dist/index.html`：内联后的单文件
-- `dist/404.html`：GitHub Pages 回退页
-- `EpiLab.html`：同一份文件的发布副本
-
-单文件导出使用 [`vite-plugin-singlefile`](https://github.com/richardtallent/vite-plugin-singlefile)，把脚本和样式写进一份 HTML。
-
-## 🚢 GitHub Pages 与 CI/CD
-
-推送到 `main` 后，GitHub Actions 会自动安装依赖、构建，并发布到 GitHub Pages。
-
-工作流文件：`.github/workflows/pages.yml`
-
-[在线使用 EpiLab](https://shalom-lab.github.io/epi/) · [查看部署记录](https://github.com/shalom-lab/epi/actions/workflows/pages.yml)
-
-本应用使用 hash 路由，资源全部内联，因此项目页和离线单文件都可以直接打开。
-
-## 📖 使用指南
-
-1. 用滑条或常用值设定 **比值比 OR**
-2. 拖动 **对照组风险 p₀**，或直接点击图中位置
-3. 对照右侧读数，观察 RR 如何随 p₀ 靠近 1
-4. 需要公式和两种研究的叫法时，打开右侧说明
-
-默认值是 OR = 6.03、p₀ = 0.123，对应 p₁ = 0.4582、RR = 3.725、RD = +33.52 个百分点。
-
-## 🛠️ 开发
-
-```text
-src/
-  layout/          侧栏、顶栏、页面骨架
-  modules/or-rr/   OR 与 RR 模块
-  components/      Logo、面板、按钮
-```
-
-后续模块与 **OR与RR** 并列注册到 `src/modules/registry.js` 即可。
-
-技术栈：React 19、Vite 8、Tailwind CSS 4。
-
-## ⚠️ 说明
-
-- 本页四格表给出的是组内概率，没有两组人数，因此不能推算病例数或置信区间
-- 病例对照研究一般不能直接估计发病风险；若另外知道未暴露人群发病风险，仍可用本页关系把 OR 转成 RR
+推送到 `main` 后，[GitHub Actions](.github/workflows/pages.yml) 会安装依赖、构建并将 `dist/` 发布到 GitHub Pages。
 
 ---
 
 <div align="center">
 
-**如果这个实验室对您有帮助，欢迎继续把它用在课堂上。**
+**把 OR 调到 0.5，RR 会从哪一侧靠近 1？**
 
-EpiLab · 流行病学交互实验室
+[回到 EpiLab 验证](https://shalom-lab.github.io/epi/#or-rr)
 
 </div>

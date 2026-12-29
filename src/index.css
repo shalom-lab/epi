@@ -265,6 +265,10 @@ summary:focus-visible {
   box-shadow: 12px 0 32px #0b242214;
 }
 
+.sidebar .brand-mark {
+  color-scheme: dark;
+}
+
 .sidebar .brand-title {
   color: #f4fffb;
 }
