@@ -1,5 +1,5 @@
 import { add, line, text } from '../../lib/svg.js'
-import { calc, limit, prob, rrScale } from './math.js'
+import { calc, limit, prob, probabilityLabel, rrScale } from './math.js'
 
 const GREEN = '#0a7d6e'
 const BLUE = '#4f63c6'
@@ -106,11 +106,11 @@ export function drawPlot(svg, kind, state, width, height) {
       text(layer, a + (side ? 12 : -12), yy, str, { class: 'label', 'text-anchor': side ? 'start' : 'end' })
     const high = b < T + 26
     const primaryY = high || (!rr && or < 1 && b < B - 24) ? b + 22 : b - 12
-    label(primaryY, rr ? (p === 0 ? 'RR 未定义' : `RR = ${value(p).toFixed(3)}`) : `p₁ = ${prob(value(p))}`)
+    label(primaryY, rr ? (p === 0 ? 'RR 未定义' : `RR = ${value(p).toFixed(2)}`) : probabilityLabel('p₁', prob(value(p))))
     if (!rr) {
       let second = limit(c + (c >= b ? 19 : -12), T + 5, B - 3)
       if (Math.abs(second - primaryY) < 18) second = primaryY + (primaryY + 19 > B ? -19 : 19)
-      label(second, `p₀ = ${p.toFixed(3)}`, a - L < 102 ? true : R - a < 102 ? false : or >= 1)
+      label(second, probabilityLabel('p₀', prob(p)), a - L < 102 ? true : R - a < 102 ? false : or >= 1)
     }
   }
 

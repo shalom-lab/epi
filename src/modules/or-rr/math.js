@@ -1,5 +1,3 @@
-export const PRESETS = [0.5, 1, 2, 3, 5, 10]
-
 export function initialState() {
   return {
     or: 6.03,
@@ -17,8 +15,18 @@ export function calc(or, p) {
   return { p, q, rr: p === 0 ? null : q / p, rd: q - p }
 }
 
-export function prob(value) {
-  return (Math.round(value * 10000) / 10000).toFixed(4)
+export function prob(value, complement = false) {
+  // Complement the rounded percentage so both cells in a group add up to one.
+  const rounded = Math.round(value * 100)
+  const hundredths = complement ? 100 - rounded : rounded
+  if (complement) value = 1 - value
+  if (hundredths === 0 && value > 0) return '<0.01'
+  if (hundredths === 100 && value < 1) return '>0.99'
+  return (hundredths / 100).toFixed(2)
+}
+
+export function probabilityLabel(symbol, formatted) {
+  return `${symbol} ${/^[<>]/.test(formatted) ? '' : '= '}${formatted}`
 }
 
 export function signed(value) {
@@ -29,7 +37,7 @@ export function display(values) {
   return {
     p: prob(values.p),
     q: prob(values.q),
-    rr: values.rr === null ? '未定义' : values.rr.toFixed(3),
+    rr: values.rr === null ? '未定义' : values.rr.toFixed(2),
     rd: signed(values.rd),
   }
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Icon } from '../../components/Icon.jsx'
-import { calc, display } from './math.js'
+import { calc, display, probabilityLabel } from './math.js'
 
 export function OrRrNotes({ state, drawer, onClose }) {
   const values = display(calc(state.or, state.p))
@@ -48,14 +48,20 @@ export function OrRrNotes({ state, drawer, onClose }) {
             RR = p₁ / p₀
             <br />
             RD = p₁ − p₀
+            <br />
+            OR = [p₁ / (1 − p₁)] / [p₀ / (1 − p₀)]
           </div>
           <p className="notes-live">
-            当前 OR = {or}，p₀ = {values.p}，得到 p₁ = {values.q}，RD = {values.rd} 个百分点
+            当前 OR = {or}，{probabilityLabel('p₀', values.p)}，得到 {probabilityLabel('p₁', values.q)}，RD = {values.rd} 个百分点
             {state.p === 0 ? '，RR 未定义。' : `，RR = ${values.rr}。`}
           </p>
         </section>
 
-        <p className="notes-foot">四格表每行概率之和为 1。没有样本量，无法据此计算病例数或置信区间。</p>
+        <p className="notes-foot">
+          两张表只交换行列。RR 比较风险，OR 比较事件发生与未发生的概率之比。分子取暴露组，分母取对照组。
+          <br />
+          按原始值计算，结果保留两位小数。没有样本量，无法据此计算病例数或置信区间。
+        </p>
       </div>
     </Container>
   )

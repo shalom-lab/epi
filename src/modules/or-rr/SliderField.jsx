@@ -11,7 +11,7 @@ export function SliderField({ id, label, ariaLabel, min, max, step, digits, valu
 
   return (
     <div className="mt-2 max-[799px]:mt-[9px]">
-      <div className="mb-1 flex items-center justify-between gap-2.5 max-[720px]:mb-1">
+      <div className="slider-heading mb-1 flex items-center justify-between gap-2.5">
         <label className="text-sm font-[620]" htmlFor={`${id}-number`}>
           {label}
         </label>

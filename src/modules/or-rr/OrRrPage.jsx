@@ -75,12 +75,7 @@ export function OrRrPage({ state, setState }) {
             onSelect={(p) => update({ p })}
             onToggle={toggle}
           />
-          <OrRrParams
-            state={pageState}
-            onOr={(or) => update({ or })}
-            onP={(p) => update({ p })}
-            onPreset={(or) => update({ or })}
-          />
+          <OrRrParams state={pageState} onOr={(or) => update({ or })} onP={(p) => update({ p })} />
           <OrRrResults state={pageState} hoverP={hoverP} />
         </div>
         {notesOpen && <OrRrNotes state={pageState} drawer={!wide} onClose={() => setNotesOpen(false)} />}
