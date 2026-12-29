@@ -2,8 +2,8 @@ export const PRESETS = [0.5, 1, 2, 3, 5, 10]
 
 export function initialState() {
   return {
-    or: 2,
-    p: 0.3,
+    or: 6.03,
+    p: 0.123,
     visible: { risk: true, ref: true, rr: true, or: true },
   }
 }
